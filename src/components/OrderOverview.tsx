@@ -2,10 +2,20 @@ import { Card, Statistic, Row, Col } from 'antd';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { orderOverviewData } from '../mock/data';
 
-const OrderOverview = () => {
-  const totalRevenue = orderOverviewData.reduce((sum, item) => sum + item.revenue, 0);
-  const totalOrders = orderOverviewData.reduce((sum, item) => sum + item.orderCount, 0);
-  const averageRevenue = totalRevenue / orderOverviewData.length;
+interface OrderOverviewProps {
+  dateRange: any;
+  regionFilter: string;
+  timeUnit: string;
+}
+
+const OrderOverview = (_props: OrderOverviewProps) => {
+  // 这里可以根据筛选参数处理数据
+  // 目前使用模拟数据，实际项目中应该根据筛选参数从后端获取数据
+  const filteredData = orderOverviewData;
+  
+  const totalRevenue = filteredData.reduce((sum, item) => sum + item.revenue, 0);
+  const totalOrders = filteredData.reduce((sum, item) => sum + item.orderCount, 0);
+  const averageRevenue = totalRevenue / filteredData.length;
 
   return (
     <Card className="card" title="订单概览">
@@ -22,7 +32,7 @@ const OrderOverview = () => {
       </Row>
       <div className="chart-container">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={orderOverviewData}>
+          <LineChart data={filteredData}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="month" />
             <YAxis yAxisId="left" />

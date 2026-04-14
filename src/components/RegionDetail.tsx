@@ -5,6 +5,8 @@ import { regionDetailData } from '../mock/data';
 interface RegionDetailProps {
   region: string;
   onBack: () => void;
+  dateRange: any;
+  timeUnit: string;
 }
 
 const RegionDetail = ({ region, onBack }: RegionDetailProps) => {
@@ -14,6 +16,8 @@ const RegionDetail = ({ region, onBack }: RegionDetailProps) => {
     return <div>区域数据不存在</div>;
   }
 
+  // 这里可以根据筛选参数处理数据
+  // 目前使用模拟数据，实际项目中应该根据筛选参数从后端获取数据
   const { orderTrend, salesPerson, productDistribution, channelDistribution } = regionData;
 
   const salesPersonColumns = [
