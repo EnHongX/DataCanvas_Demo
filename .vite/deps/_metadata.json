@@ -1,0 +1,66 @@
+{
+  "hash": "0a92ab34",
+  "configHash": "8f896a9f",
+  "lockfileHash": "f5d59897",
+  "browserHash": "cf7c41ea",
+  "optimized": {
+    "@ant-design/icons": {
+      "src": "../../node_modules/@ant-design/icons/es/index.js",
+      "file": "@ant-design_icons.js",
+      "fileHash": "8c29628f",
+      "needsInterop": false
+    },
+    "antd": {
+      "src": "../../node_modules/antd/es/index.js",
+      "file": "antd.js",
+      "fileHash": "36dae126",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "f8e5d989",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "8f6e1c3e",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "1dc4eff3",
+      "needsInterop": true
+    },
+    "recharts": {
+      "src": "../../node_modules/recharts/es6/index.js",
+      "file": "recharts.js",
+      "fileHash": "4fc6f1f8",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "DownloadOutlined-Eszi0QFk": {
+      "file": "DownloadOutlined-Eszi0QFk.js",
+      "isDynamicEntry": false
+    },
+    "client-9ps7ob2W": {
+      "file": "client-9ps7ob2W.js",
+      "isDynamicEntry": false
+    },
+    "clsx-CAT_cZ_M": {
+      "file": "clsx-CAT_cZ_M.js",
+      "isDynamicEntry": false
+    },
+    "react-B6J-hxuQ": {
+      "file": "react-B6J-hxuQ.js",
+      "isDynamicEntry": false
+    },
+    "react-dom-CCZ95WiN": {
+      "file": "react-dom-CCZ95WiN.js",
+      "isDynamicEntry": false
+    }
+  }
+}

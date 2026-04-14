@@ -41,3 +41,69 @@ export const regionOptions = [
   { label: '西南', value: 'southwest' },
   { label: '东北', value: 'northeast' },
 ];
+
+// 根据时间范围和区域获取筛选后的数据
+export const getFilteredData = (timeRange: string, region: string) => {
+  // 这里可以根据时间范围和区域进行数据筛选
+  // 为了演示，我们简单地返回不同时间范围的数据
+  let filteredOrderOverviewData = [...orderOverviewData];
+  let filteredRegionPerformanceData = [...regionPerformanceData];
+  let filteredChannelConversionData = [...channelConversionData];
+
+  // 根据时间范围调整数据
+  switch (timeRange) {
+    case 'today':
+      filteredOrderOverviewData = orderOverviewData.map(item => ({
+        ...item,
+        value: Math.round(item.value * 0.1),
+        change: item.change * 1.5
+      }));
+      break;
+    case 'week':
+      filteredOrderOverviewData = orderOverviewData.map(item => ({
+        ...item,
+        value: Math.round(item.value * 0.3),
+        change: item.change * 1.2
+      }));
+      break;
+    case 'month':
+      // 使用原始数据
+      break;
+    case 'quarter':
+      filteredOrderOverviewData = orderOverviewData.map(item => ({
+        ...item,
+        value: Math.round(item.value * 1.5),
+        change: item.change * 0.8
+      }));
+      break;
+    case 'year':
+      filteredOrderOverviewData = orderOverviewData.map(item => ({
+        ...item,
+        value: Math.round(item.value * 3),
+        change: item.change * 0.5
+      }));
+      break;
+  }
+
+  // 根据区域筛选数据
+  if (region !== 'all') {
+    const regionMap: Record<string, string> = {
+      'east': '华东',
+      'south': '华南',
+      'north': '华北',
+      'southwest': '西南',
+      'northeast': '东北'
+    };
+    
+    const regionName = regionMap[region];
+    if (regionName) {
+      filteredRegionPerformanceData = regionPerformanceData.filter(item => item.name === regionName);
+    }
+  }
+
+  return {
+    orderOverviewData: filteredOrderOverviewData,
+    regionPerformanceData: filteredRegionPerformanceData,
+    channelConversionData: filteredChannelConversionData
+  };
+};

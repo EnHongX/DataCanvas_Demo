@@ -8,11 +8,20 @@ import {
   Legend,
   ResponsiveContainer
 } from 'recharts';
-import { channelConversionData } from '../mock/data';
+
+interface ChannelConversionItem {
+  name: string;
+  value: number;
+  rate: number;
+}
+
+interface ChannelConversionProps {
+  data: ChannelConversionItem[];
+}
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
-const ChannelConversion: React.FC = () => {
+const ChannelConversion: React.FC<ChannelConversionProps> = ({ data }) => {
   return (
     <Card title="渠道转化" className="channel-conversion-card">
       <Row gutter={[16, 16]}>
@@ -20,7 +29,7 @@ const ChannelConversion: React.FC = () => {
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
-                data={channelConversionData}
+                data={data}
                 cx="50%"
                 cy="50%"
                 labelLine={false}
@@ -29,7 +38,7 @@ const ChannelConversion: React.FC = () => {
                 fill="#8884d8"
                 dataKey="value"
               >
-                {channelConversionData.map((_, index) => (
+                {data.map((_, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
@@ -45,7 +54,7 @@ const ChannelConversion: React.FC = () => {
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
-                data={channelConversionData}
+                data={data}
                 cx="50%"
                 cy="50%"
                 innerRadius={60}
@@ -55,7 +64,7 @@ const ChannelConversion: React.FC = () => {
                 dataKey="rate"
                 label={({ name, value }) => `${name}: ${value}%`}
               >
-                {channelConversionData.map((_, index) => (
+                {data.map((_, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>

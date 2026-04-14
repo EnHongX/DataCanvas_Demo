@@ -1,22 +1,28 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Layout, Row, Col } from 'antd';
 import './App.css';
 import OrderOverview from './components/OrderOverview';
 import RegionPerformance from './components/RegionPerformance';
 import ChannelConversion from './components/ChannelConversion';
 import Filter from './components/Filter';
+import { getFilteredData } from './mock/data';
 
 const { Content } = Layout;
 
 function App() {
-  const [, setTimeRange] = useState('month');
-  const [, setRegion] = useState('all');
+  const [timeRange, setTimeRange] = useState('month');
+  const [region, setRegion] = useState('all');
+  const [data, setData] = useState(getFilteredData(timeRange, region));
 
   const handleFilterChange = (newTimeRange: string, newRegion: string) => {
     setTimeRange(newTimeRange);
     setRegion(newRegion);
-    console.log('Filter changed:', { timeRange: newTimeRange, region: newRegion });
   };
+
+  useEffect(() => {
+    const filteredData = getFilteredData(timeRange, region);
+    setData(filteredData);
+  }, [timeRange, region]);
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -26,13 +32,13 @@ function App() {
           <Filter onFilterChange={handleFilterChange} />
           <Row gutter={[16, 16]} style={{ marginTop: 24 }}>
             <Col span={24}>
-              <OrderOverview />
+              <OrderOverview data={data.orderOverviewData} />
             </Col>
             <Col xs={24} md={12}>
-              <RegionPerformance />
+              <RegionPerformance data={data.regionPerformanceData} />
             </Col>
             <Col xs={24} md={12}>
-              <ChannelConversion />
+              <ChannelConversion data={data.channelConversionData} />
             </Col>
           </Row>
         </div>
