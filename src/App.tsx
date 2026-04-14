@@ -113,9 +113,10 @@ function App() {
                   regionFilter={regionFilter}
                 />
                 <ChannelConversion 
-                  dateRange={dateRange}
-                  regionFilter={regionFilter}
-                />
+              dateRange={dateRange}
+              regionFilter={regionFilter}
+              timeUnit={timeUnit}
+            />
               </div>
             </>
           ) : (

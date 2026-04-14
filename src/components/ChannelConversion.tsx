@@ -5,9 +5,10 @@ import { channelConversionData } from '../mock/data';
 interface ChannelConversionProps {
   dateRange: any;
   regionFilter: string;
+  timeUnit: string;
 }
 
-const ChannelConversion = (_props: ChannelConversionProps) => {
+const ChannelConversion = ({ dateRange: _dateRange, regionFilter: _regionFilter, timeUnit: _timeUnit }: ChannelConversionProps) => {
   // 这里可以根据筛选参数处理数据
   // 目前使用模拟数据，实际项目中应该根据筛选参数从后端获取数据
   const filteredData = channelConversionData;

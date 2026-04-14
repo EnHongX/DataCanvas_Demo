@@ -8,11 +8,40 @@ interface OrderOverviewProps {
   timeUnit: string;
 }
 
-const OrderOverview = (_props: OrderOverviewProps) => {
-  // 这里可以根据筛选参数处理数据
+const OrderOverview = ({ dateRange: _dateRange, regionFilter: _regionFilter, timeUnit }: OrderOverviewProps) => {
+  // 根据时间单位和日期范围筛选数据
   // 目前使用模拟数据，实际项目中应该根据筛选参数从后端获取数据
-  const filteredData = orderOverviewData;
+  let filteredData = orderOverviewData;
   
+  // 根据时间单位筛选数据
+  if (timeUnit === 'quarter') {
+    // 按季度汇总数据
+    const quarterlyData = [];
+    for (let i = 0; i < 4; i++) {
+      const quarterStart = i * 3;
+      const quarterEnd = quarterStart + 3;
+      const quarterData = filteredData.slice(quarterStart, quarterEnd);
+      const quarterRevenue = quarterData.reduce((sum, item) => sum + item.revenue, 0);
+      const quarterOrders = quarterData.reduce((sum, item) => sum + item.orderCount, 0);
+      quarterlyData.push({
+        month: `Q${i + 1}`,
+        revenue: quarterRevenue,
+        orderCount: quarterOrders
+      });
+    }
+    filteredData = quarterlyData;
+  } else if (timeUnit === 'year') {
+    // 按年汇总数据
+    const yearRevenue = filteredData.reduce((sum, item) => sum + item.revenue, 0);
+    const yearOrders = filteredData.reduce((sum, item) => sum + item.orderCount, 0);
+    filteredData = [{
+      month: '全年',
+      revenue: yearRevenue,
+      orderCount: yearOrders
+    }];
+  }
+  
+  // 计算统计数据
   const totalRevenue = filteredData.reduce((sum, item) => sum + item.revenue, 0);
   const totalOrders = filteredData.reduce((sum, item) => sum + item.orderCount, 0);
   const averageRevenue = totalRevenue / filteredData.length;
