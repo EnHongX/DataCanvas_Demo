@@ -254,3 +254,51 @@ export const channelConversionData = [
   { channel: '社交媒体', visit: 8000, conversion: 300, rate: 3.75 },
   { channel: '搜索引擎', visit: 12000, conversion: 400, rate: 3.33 },
 ];
+
+// 销售目标配置数据
+// 按区域的销售目标
+export const regionTargetData = [
+  { region: '华东', targetRevenue: 9000000, targetOrderCount: 9000 },
+  { region: '华南', targetRevenue: 7000000, targetOrderCount: 7000 },
+  { region: '华北', targetRevenue: 6000000, targetOrderCount: 6000 },
+  { region: '华中', targetRevenue: 5000000, targetOrderCount: 5000 },
+  { region: '西南', targetRevenue: 4000000, targetOrderCount: 4000 },
+  { region: '西北', targetRevenue: 3000000, targetOrderCount: 3000 },
+];
+
+// 按渠道的销售目标
+export const channelTargetData = [
+  { channel: '线上', targetRevenue: 12000000, targetOrderCount: 12000 },
+  { channel: '线下', targetRevenue: 8000000, targetOrderCount: 8000 },
+  { channel: '经销商', targetRevenue: 5000000, targetOrderCount: 5000 },
+  { channel: '社交媒体', targetRevenue: 3000000, targetOrderCount: 3000 },
+  { channel: '搜索引擎', targetRevenue: 4000000, targetOrderCount: 4000 },
+];
+
+// 销售人员列表
+export const salesPersonList = [
+  { id: 1, name: '张三', region: '华东', channel: '线上' },
+  { id: 2, name: '李四', region: '华东', channel: '线下' },
+  { id: 3, name: '王五', region: '华南', channel: '线上' },
+  { id: 4, name: '赵六', region: '华南', channel: '经销商' },
+  { id: 5, name: '钱七', region: '华北', channel: '线上' },
+  { id: 6, name: '孙八', region: '华北', channel: '线下' },
+  { id: 7, name: '周九', region: '华中', channel: '线上' },
+  { id: 8, name: '吴十', region: '西南', channel: '线下' },
+  { id: 9, name: '郑一', region: '西北', channel: '经销商' },
+  { id: 10, name: '王二', region: '华东', channel: '社交媒体' },
+];
+
+// 销售人员目标数据
+export const salesPersonTargetData = [
+  { id: 1, salesPersonId: 1, targetRevenue: 2000000, targetOrderCount: 2000 },
+  { id: 2, salesPersonId: 2, targetRevenue: 1800000, targetOrderCount: 1800 },
+  { id: 3, salesPersonId: 3, targetRevenue: 1500000, targetOrderCount: 1500 },
+  { id: 4, salesPersonId: 4, targetRevenue: 1200000, targetOrderCount: 1200 },
+  { id: 5, salesPersonId: 5, targetRevenue: 1000000, targetOrderCount: 1000 },
+  { id: 6, salesPersonId: 6, targetRevenue: 900000, targetOrderCount: 900 },
+  { id: 7, salesPersonId: 7, targetRevenue: 800000, targetOrderCount: 800 },
+  { id: 8, salesPersonId: 8, targetRevenue: 700000, targetOrderCount: 700 },
+  { id: 9, salesPersonId: 9, targetRevenue: 600000, targetOrderCount: 600 },
+  { id: 10, salesPersonId: 10, targetRevenue: 1100000, targetOrderCount: 1100 },
+];
