@@ -127,9 +127,34 @@ const SalesDataImport: React.FC = () => {
 
   // 下载模板文件的函数
   const handleDownloadTemplate = () => {
-    // 模拟模板下载
-    message.success('模板下载功能已触发');
-    // 实际项目中，这里应该提供真实的模板文件下载
+    // 模板内容
+    const templateContent = `日期,区域,销售人员,产品,金额,数量
+2026-01-01,华东,张三,产品A,1000,10
+2026-01-02,华南,李四,产品B,2000,20
+2026-01-03,华北,王五,产品C,1500,15
+2026-01-04,华中,赵六,产品D,3000,30
+2026-01-05,西南,孙七,产品E,2500,25`;
+    
+    // 创建Blob对象
+    const blob = new Blob([templateContent], { type: 'text/csv;charset=utf-8;' });
+    
+    // 创建URL对象
+    const url = URL.createObjectURL(blob);
+    
+    // 创建a标签
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', '销售数据导入模板.csv');
+    
+    // 触发下载
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    // 释放URL对象
+    URL.revokeObjectURL(url);
+    
+    message.success('模板下载成功');
   };
 
   // 表格列配置
