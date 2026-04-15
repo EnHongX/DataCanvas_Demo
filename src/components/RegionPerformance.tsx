@@ -3,9 +3,15 @@ import { regionPerformanceData } from '../mock/data';
 
 interface RegionPerformanceProps {
   onRegionClick: (region: string) => void;
+  regionFilter: string;
 }
 
-const RegionPerformance = ({ onRegionClick }: RegionPerformanceProps) => {
+const RegionPerformance = ({ onRegionClick, regionFilter }: RegionPerformanceProps) => {
+  // 根据区域筛选参数过滤数据
+  const filteredData = regionFilter === 'all' 
+    ? regionPerformanceData 
+    : regionPerformanceData.filter(item => item.region === regionFilter);
+
   const columns = [
     {
       title: '区域',
@@ -37,7 +43,7 @@ const RegionPerformance = ({ onRegionClick }: RegionPerformanceProps) => {
   return (
     <Card className="card" title="区域业绩">
       <Table 
-        dataSource={regionPerformanceData} 
+        dataSource={filteredData} 
         columns={columns} 
         rowKey="region" 
         pagination={false}

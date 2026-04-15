@@ -5,16 +5,48 @@ import { regionDetailData } from '../mock/data';
 interface RegionDetailProps {
   region: string;
   onBack: () => void;
+  dateRange: any;
+  timeUnit: string;
 }
 
-const RegionDetail = ({ region, onBack }: RegionDetailProps) => {
+const RegionDetail = ({ region, onBack, dateRange: _dateRange, timeUnit }: RegionDetailProps) => {
   const regionData = regionDetailData[region as keyof typeof regionDetailData];
   
   if (!regionData) {
     return <div>区域数据不存在</div>;
   }
 
-  const { orderTrend, salesPerson, productDistribution, channelDistribution } = regionData;
+  // 根据时间单位和日期范围筛选数据
+  // 目前使用模拟数据，实际项目中应该根据筛选参数从后端获取数据
+  let { orderTrend, salesPerson, productDistribution, channelDistribution } = regionData;
+
+  // 根据时间单位筛选订单趋势数据
+  if (timeUnit === 'quarter') {
+    // 按季度汇总数据
+    const quarterlyData = [];
+    for (let i = 0; i < 4; i++) {
+      const quarterStart = i * 3;
+      const quarterEnd = quarterStart + 3;
+      const quarterData = orderTrend.slice(quarterStart, quarterEnd);
+      const quarterRevenue = quarterData.reduce((sum, item) => sum + item.revenue, 0);
+      const quarterOrders = quarterData.reduce((sum, item) => sum + item.orderCount, 0);
+      quarterlyData.push({
+        month: `Q${i + 1}`,
+        revenue: quarterRevenue,
+        orderCount: quarterOrders
+      });
+    }
+    orderTrend = quarterlyData;
+  } else if (timeUnit === 'year') {
+    // 按年汇总数据
+    const yearRevenue = orderTrend.reduce((sum, item) => sum + item.revenue, 0);
+    const yearOrders = orderTrend.reduce((sum, item) => sum + item.orderCount, 0);
+    orderTrend = [{
+      month: '全年',
+      revenue: yearRevenue,
+      orderCount: yearOrders
+    }];
+  }
 
   const salesPersonColumns = [
     {
