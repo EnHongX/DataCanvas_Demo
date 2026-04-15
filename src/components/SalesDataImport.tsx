@@ -20,6 +20,7 @@ interface SalesData {
 const SalesDataImport: React.FC = () => {
   const [fileList, setFileList] = useState<UploadFile[]>([]);
   const [importedData, setImportedData] = useState<SalesData[]>([]);
+  const [validData, setValidData] = useState<SalesData[]>([]);
   const [isImporting, setIsImporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<boolean>(false);
@@ -93,13 +94,15 @@ const SalesDataImport: React.FC = () => {
         const data = await parseFile(info.file.originFileObj as File);
         setImportedData(data);
         
-        // 检查是否有错误数据
-        const hasErrors = data.some(item => item.status === 'error');
+        // 分离有效数据和错误数据
+        const validItems = data.filter(item => item.status === 'success');
+        const errorItems = data.filter(item => item.status === 'error');
+        setValidData(validItems);
         
-        if (hasErrors) {
-          // 显示错误提示
-          const errorCount = data.filter(item => item.status === 'error').length;
-          message.warning(`数据导入完成，但有 ${errorCount} 条数据存在错误`);
+        if (errorItems.length > 0) {
+          // 显示详细错误提示
+          const errorDetails = errorItems.map((item, index) => `第${index + 1}行: ${item.error}`).join('\n');
+          message.warning(`数据导入完成，但有 ${errorItems.length} 条数据存在错误:\n${errorDetails}`);
           setSuccess(false);
         } else {
           // 模拟更新业务数据
@@ -307,6 +310,18 @@ const SalesDataImport: React.FC = () => {
           />
         )}
       </Card>
+      
+      {validData.length > 0 && (
+        <Card style={{ marginBottom: 20 }}>
+          <Title level={4}>有效数据</Title>
+          <Table 
+            columns={columns.filter(col => col.key !== 'error')} 
+            dataSource={validData} 
+            rowKey="id" 
+            pagination={false}
+          />
+        </Card>
+      )}
       
       {importedData.length > 0 && (
         <Card>
