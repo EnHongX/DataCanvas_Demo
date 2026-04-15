@@ -92,8 +92,20 @@ const SalesDataImport: React.FC = () => {
         // 模拟解析文件
         const data = await parseFile(info.file.originFileObj as File);
         setImportedData(data);
-        setSuccess(true);
-        message.success('数据导入成功');
+        
+        // 检查是否有错误数据
+        const hasErrors = data.some(item => item.status === 'error');
+        
+        if (hasErrors) {
+          // 显示错误提示
+          const errorCount = data.filter(item => item.status === 'error').length;
+          message.warning(`数据导入完成，但有 ${errorCount} 条数据存在错误`);
+          setSuccess(false);
+        } else {
+          // 模拟更新业务数据
+          message.success('数据导入成功，业务数据已更新');
+          setSuccess(true);
+        }
       } catch (err) {
         setError('文件解析失败，请检查文件格式');
         message.error('文件解析失败');
@@ -203,8 +215,8 @@ const SalesDataImport: React.FC = () => {
           );
         } else {
           return (
-            <Tooltip title={record.error}>
-              <span style={{ color: '#ff4d4f' }}>
+            <Tooltip title={record.error} placement="top">
+              <span style={{ color: '#ff4d4f', fontWeight: 'bold' }}>
                 <CloseCircleOutlined /> 错误
               </span>
             </Tooltip>
@@ -216,7 +228,16 @@ const SalesDataImport: React.FC = () => {
       title: '错误信息',
       dataIndex: 'error',
       key: 'error',
-      render: (error: string) => error || '-',
+      render: (error: string) => {
+        if (error) {
+          return (
+            <span style={{ color: '#ff4d4f', fontSize: '12px' }}>
+              {error}
+            </span>
+          );
+        }
+        return '-';
+      },
     },
   ];
 
@@ -253,6 +274,13 @@ const SalesDataImport: React.FC = () => {
           maxCount={1}
           showUploadList={true}
           disabled={isImporting}
+          action="#"
+          customRequest={(options) => {
+            // 模拟上传成功
+            setTimeout(() => {
+              options.onSuccess?.({});
+            }, 500);
+          }}
         >
           <Button icon={<UploadOutlined />} disabled={isImporting}>
             {isImporting ? '导入中...' : '点击上传'}
