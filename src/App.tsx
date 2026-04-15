@@ -5,6 +5,7 @@ import RegionPerformance from './components/RegionPerformance';
 import RegionDetail from './components/RegionDetail';
 import ChannelConversion from './components/ChannelConversion';
 import SalesTargetConfig from './components/SalesTargetConfig';
+import SalesDataImport from './components/SalesDataImport';
 import './App.css';
 
 const { Header, Content, Footer } = Layout;
@@ -61,6 +62,11 @@ function App() {
               key: '2',
               label: '销售目标配置',
               onClick: () => setActiveKey('sales-target-config'),
+            },
+            {
+              key: '3',
+              label: '销售数据导入',
+              onClick: () => setActiveKey('sales-data-import'),
             },
           ]}
         />
@@ -128,6 +134,8 @@ function App() {
             </>
           ) : activeKey === 'sales-target-config' ? (
             <SalesTargetConfig />
+          ) : activeKey === 'sales-data-import' ? (
+            <SalesDataImport />
           ) : (
             <RegionDetail 
               region={selectedRegion!} 
