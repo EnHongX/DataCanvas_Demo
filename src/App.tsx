@@ -4,6 +4,7 @@ import OrderOverview from './components/OrderOverview';
 import RegionPerformance from './components/RegionPerformance';
 import RegionDetail from './components/RegionDetail';
 import ChannelConversion from './components/ChannelConversion';
+import SalesTargetConfig from './components/SalesTargetConfig';
 import './App.css';
 
 const { Header, Content, Footer } = Layout;
@@ -54,6 +55,12 @@ function App() {
             {
               key: '1',
               label: '销售看板',
+              onClick: () => setActiveKey('dashboard'),
+            },
+            {
+              key: '2',
+              label: '销售目标配置',
+              onClick: () => setActiveKey('sales-target-config'),
             },
           ]}
         />
@@ -113,12 +120,14 @@ function App() {
                   regionFilter={regionFilter}
                 />
                 <ChannelConversion 
-              dateRange={dateRange}
-              regionFilter={regionFilter}
-              timeUnit={timeUnit}
-            />
+                  dateRange={dateRange}
+                  regionFilter={regionFilter}
+                  timeUnit={timeUnit}
+                />
               </div>
             </>
+          ) : activeKey === 'sales-target-config' ? (
+            <SalesTargetConfig />
           ) : (
             <RegionDetail 
               region={selectedRegion!} 
