@@ -135,8 +135,9 @@ const SalesDataImport: React.FC = () => {
 2026-01-04,华中,赵六,产品D,3000,30
 2026-01-05,西南,孙七,产品E,2500,25`;
     
-    // 创建Blob对象
-    const blob = new Blob([templateContent], { type: 'text/csv;charset=utf-8;' });
+    // 添加BOM标记以确保中文正确显示
+    const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+    const blob = new Blob([bom, templateContent], { type: 'text/csv;charset=utf-8;' });
     
     // 创建URL对象
     const url = URL.createObjectURL(blob);
